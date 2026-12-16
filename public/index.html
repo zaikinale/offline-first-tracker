@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline-first трекер задач</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__brand">
+      <h1>Трекер заявок и задач</h1>
+      <span id="network-badge" class="badge badge--online">Онлайн</span>
+    </div>
+    <div class="topbar__controls">
+      <span id="queue-counter" class="queue-counter">В очереди на отправку: 0</span>
+      <button id="sync-btn" type="button" class="btn btn--primary">Синхронизировать сейчас</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form id="task-form" class="task-form">
+        <input
+          id="task-title"
+          name="title"
+          type="text"
+          placeholder="Новая заявка или задача..."
+          required
+          autocomplete="off"
+        />
+        <select id="task-priority" name="priority" aria-label="Приоритет">
+          <option value="low">Низкий</option>
+          <option value="medium" selected>Средний</option>
+          <option value="high">Высокий</option>
+        </select>
+        <button type="submit" class="btn btn--primary">Добавить</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Список задач</h2>
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Лог синхронизации</h2>
+      <ul id="sync-log" class="sync-log"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
